@@ -1,0 +1,73 @@
+# Home Assistant automation the skill calls (paste into the automation editor's YAML mode).
+# Set webhook_id to a long random string and put the matching URL in HA_WEBHOOK.
+alias: Alexa Spotty Webhook
+description: 'Called by the ''spotty'' custom Alexa skill over Nabu Casa. Payload {action: tv_play|tv_open|tv_music|tv_off,
+  ...}. tv_play deep-links the Jellyfin Roku app (592369; Moonfin is 864881) to a Jellyfin item; tv_open switches
+  the Roku app; tv_music plays via Music Assistant on the TV.'
+triggers:
+- allowed_methods:
+  - POST
+  local_only: false
+  trigger: webhook
+  webhook_id: CHANGE-ME-to-a-long-random-string
+actions:
+- if:
+  - condition: state
+    entity_id: media_player.living_room_tv
+    state: 'off'
+  - '{{ act in [''tv_play'', ''tv_open'', ''tv_music''] }}'
+  note: TV must be awake before ECP app launches stick.
+  then:
+  - action: media_player.turn_on
+    target:
+      entity_id: media_player.living_room_tv
+  - timeout:
+      seconds: 15
+    wait_template: '{{ not is_state(''media_player.living_room_tv'', ''off'') }}'
+  - delay:
+      seconds: 3
+- choose:
+  - conditions:
+    - '{{ act == ''tv_play'' and (req.get(''item_id'') or '''') | length > 0 }}'
+    sequence:
+    - action: media_player.play_media
+      data:
+        extra:
+          content_id: '{{ req.item_id }}'
+          media_type: '{{ req.get(''media_type'', ''movie'') }}'
+        media_content_id: '592369'
+        media_content_type: app
+      target:
+        entity_id: media_player.living_room_tv
+  - conditions:
+    - '{{ act == ''tv_open'' and (req.get(''app'') or '''') | length > 0 }}'
+    sequence:
+    - action: media_player.select_source
+      data:
+        source: '{% set want = req.app | lower %}{% set srcs = state_attr(''media_player.living_room_tv'', ''source_list'')
+          or [] %}{{ (srcs | select(''search'', ''(?i)^'' ~ want) | list + srcs | select(''search'', ''(?i)'' ~
+          want) | list + [req.app]) | first }}'
+      target:
+        entity_id: media_player.living_room_tv
+  - conditions:
+    - '{{ act == ''tv_music'' and (req.get(''query'') or '''') | length > 0 }}'
+    sequence:
+    - action: music_assistant.play_media
+      data:
+        enqueue: replace
+        media_id: '{{ req.query }}'
+        media_type: '{{ req.get(''media_type'', ''track'') }}'
+        radio_mode: '{{ req.get(''media_type'', ''track'') == ''track'' }}'
+      target:
+        entity_id: media_player.50in_tcl_roku_tv
+  - conditions:
+    - '{{ act == ''tv_off'' }}'
+    sequence:
+    - action: media_player.turn_off
+      target:
+        entity_id: media_player.living_room_tv
+max: 3
+mode: queued
+variables:
+  act: '{{ (trigger.json if trigger.json is mapping else {}).get(''action'', '''') }}'
+  req: '{{ trigger.json if trigger.json is mapping else {} }}'

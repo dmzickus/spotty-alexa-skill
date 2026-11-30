@@ -1,0 +1,505 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "spotty box",
+      "intents": [
+        {
+          "name": "RequestIntent",
+          "samples": [
+            "request {query}",
+            "add {query}",
+            "download {query}",
+            "get {query} for the library",
+            "put in a request for {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "RequestMovieIntent",
+          "samples": [
+            "request the movie {query}",
+            "add the movie {query}",
+            "download the movie {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "RequestShowIntent",
+          "samples": [
+            "request the show {query}",
+            "request the tv show {query}",
+            "request the series {query}",
+            "add the show {query}",
+            "download the show {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "WatchIntent",
+          "samples": [
+            "play {query} on the tv",
+            "play {query} on the t.v.",
+            "play {query} on tv",
+            "watch {query} on the tv",
+            "watch {query} on the t.v.",
+            "watch {query} on tv",
+            "put on {query} on the tv",
+            "put on {query} on the t.v.",
+            "put on {query} on tv",
+            "start {query} on the tv",
+            "start {query} on the t.v.",
+            "start {query} on tv",
+            "watch {query}",
+            "put on {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "WatchMovieIntent",
+          "samples": [
+            "play the movie {query} on the tv",
+            "play the movie {query} on the t.v.",
+            "play the movie {query} on tv",
+            "watch the movie {query} on the tv",
+            "watch the movie {query} on the t.v.",
+            "watch the movie {query} on tv",
+            "put on the movie {query} on the tv",
+            "put on the movie {query} on the t.v.",
+            "put on the movie {query} on tv",
+            "watch the movie {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "WatchShowIntent",
+          "samples": [
+            "play the show {query} on the tv",
+            "play the show {query} on the t.v.",
+            "play the show {query} on tv",
+            "watch the show {query} on the tv",
+            "watch the show {query} on the t.v.",
+            "watch the show {query} on tv",
+            "put on the show {query} on the tv",
+            "put on the show {query} on the t.v.",
+            "put on the show {query} on tv",
+            "play the series {query} on the tv",
+            "play the series {query} on the t.v.",
+            "play the series {query} on tv",
+            "watch the show {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "TvSongIntent",
+          "samples": [
+            "play the song {query} on the tv",
+            "play the song {query} on the t.v.",
+            "play the song {query} on tv",
+            "play the track {query} on the tv",
+            "play the track {query} on the t.v.",
+            "play the track {query} on tv"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "TvArtistIntent",
+          "samples": [
+            "play songs by {query} on the tv",
+            "play songs by {query} on the t.v.",
+            "play songs by {query} on tv",
+            "play music by {query} on the tv",
+            "play music by {query} on the t.v.",
+            "play music by {query} on tv",
+            "play the artist {query} on the tv",
+            "play the artist {query} on the t.v.",
+            "play the artist {query} on tv"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "TvAlbumIntent",
+          "samples": [
+            "play the album {query} on the tv",
+            "play the album {query} on the t.v.",
+            "play the album {query} on tv"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "PlayMusicIntent",
+          "samples": [
+            "play {query}",
+            "listen to {query}",
+            "play some {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "PlaySongIntent",
+          "samples": [
+            "play the song {query}",
+            "play the track {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "PlayArtistIntent",
+          "samples": [
+            "play songs by {query}",
+            "play music by {query}",
+            "play the artist {query}",
+            "shuffle {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "PlayAlbumIntent",
+          "samples": [
+            "play the album {query}",
+            "play the record {query}"
+          ],
+          "slots": [
+            {
+              "name": "query",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "ShuffleMusicIntent",
+          "samples": [
+            "shuffle my music",
+            "play some music",
+            "play music",
+            "shuffle everything",
+            "play random music",
+            "shuffle my library"
+          ],
+          "slots": []
+        },
+        {
+          "name": "OpenAppIntent",
+          "samples": [
+            "open {app}",
+            "open {app} on the tv",
+            "open {app} on tv",
+            "launch {app}",
+            "launch {app} on the tv",
+            "launch {app} on tv",
+            "switch to {app}",
+            "switch to {app} on the tv",
+            "switch to {app} on tv",
+            "go to {app}",
+            "go to {app} on the tv",
+            "go to {app} on tv",
+            "switch the tv to {app}",
+            "put the tv on {app}"
+          ],
+          "slots": [
+            {
+              "name": "app",
+              "type": "TV_APP"
+            }
+          ]
+        },
+        {
+          "name": "TvOffIntent",
+          "samples": [
+            "turn off the tv",
+            "turn the tv off",
+            "shut off the tv"
+          ],
+          "slots": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PauseIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ResumeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NextIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PreviousIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StartOverIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.LoopOnIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.LoopOffIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ShuffleOnIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ShuffleOffIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.RepeatIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "TV_APP",
+          "values": [
+            {
+              "name": {
+                "value": "Moonfin",
+                "synonyms": [
+                  "moon fin",
+                  "moonfin",
+                  "the movie app"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Jellyfin",
+                "synonyms": [
+                  "jelly fin",
+                  "jellyfin"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "YouTube",
+                "synonyms": [
+                  "you tube"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Netflix",
+                "synonyms": []
+              }
+            },
+            {
+              "name": {
+                "value": "Hulu",
+                "synonyms": []
+              }
+            },
+            {
+              "name": {
+                "value": "Disney Plus",
+                "synonyms": [
+                  "disney",
+                  "disney+"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "HBO Max",
+                "synonyms": [
+                  "max",
+                  "hbo"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Prime Video",
+                "synonyms": [
+                  "amazon prime",
+                  "prime"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Spotify Music",
+                "synonyms": [
+                  "spotify"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Peacock TV",
+                "synonyms": [
+                  "peacock"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Paramount Plus",
+                "synonyms": [
+                  "paramount"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Tubi",
+                "synonyms": []
+              }
+            },
+            {
+              "name": {
+                "value": "The Roku Channel",
+                "synonyms": [
+                  "roku channel"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "PlayStation 5",
+                "synonyms": [
+                  "playstation",
+                  "ps5",
+                  "the playstation"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Plex",
+                "synonyms": []
+              }
+            },
+            {
+              "name": {
+                "value": "F1 TV",
+                "synonyms": [
+                  "f1",
+                  "formula one"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Backdrops",
+                "synonyms": []
+              }
+            },
+            {
+              "name": {
+                "value": "Live TV",
+                "synonyms": [
+                  "antenna",
+                  "live tv"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Home",
+                "synonyms": [
+                  "home screen",
+                  "the home screen"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
